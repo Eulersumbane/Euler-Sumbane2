@@ -1,0 +1,92 @@
+:root{
+  --verde:#14782f;
+  --verde-escuro:#0d4f1f;
+  --fundo:#f3f4f3;
+  --texto:#1c1c1c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: var(--fundo); color: var(--texto); line-height: 1.5; }
+a { text-decoration: none; color: inherit; }
+
+.topo { display: flex; flex-direction: column; align-items: center; gap: .75rem; padding: 1rem; background: #fff; }
+.logo { font-size: 1.5rem; font-weight: bold; color: var(--verde); }
+.logo span { font-weight: normal; }
+
+nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; list-style: none; }
+nav a:hover { color: var(--verde); }
+
+.hero { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 3rem 1rem; background: var(--verde-escuro); color: #fff; text-align: center; }
+.hero h1 { font-size: 1.8rem; line-height: 1.2; }
+.botao { background: #fff; color: var(--verde-escuro); padding: .75rem 1.5rem; border-radius: 6px; font-weight: bold; }
+
+section:not(.hero) { padding: 2rem 1rem; text-align: center; }
+h2 { color: var(--verde); margin-bottom: .5rem; }
+
+.servicos { display: flex; flex-wrap: wrap; gap: 1rem; max-width: 1000px; margin: 1.5rem auto 0; }
+.card {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 2px solid var(--verde);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: bold;
+  color: inherit;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+.card span { font-size: 1.8rem; }
+.card:hover { background: #e3f3e7; transform: translateY(-3px); }
+
+footer { padding: 2rem 1rem 6rem; background: #fff; text-align: center; }
+.contactos { display: flex; flex-direction: column; gap: .75rem; overflow-wrap: anywhere; }
+
+/* Menu hambúrguer */
+.hamburger { display: none; font-size: 1.8rem; background: none; border: 0; color: var(--verde); cursor: pointer; }
+
+/* Galeria */
+.galeria { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+.foto { flex: 1 1 250px; max-width: 320px; border: 0; background: none; cursor: pointer; }
+.foto img { width: 100%; display: block; border-radius: 8px; }
+dialog { margin: auto; border: 0; border-radius: 8px; padding: 1rem; width: min(90vw, 700px); text-align: center; }
+dialog::backdrop { background: rgba(0, 0, 0, .75); }
+dialog img { width: 100%; }
+
+/* Formulário */
+form { display: flex; flex-direction: column; gap: .5rem; max-width: 500px; margin: 1.5rem auto 0; text-align: left; }
+input[type="text"], textarea { width: 100%; padding: .75rem; border: 1px solid #999; border-radius: 6px; font: inherit; }
+fieldset { display: flex; flex-wrap: wrap; gap: .5rem; border: 1px solid #999; border-radius: 6px; padding: .75rem; }
+fieldset label { flex: 1 1 45%; }
+#erro { color: #b00020; }
+.enviar, #fechar { padding: .85rem 1.5rem; border: 0; border-radius: 6px; background: var(--verde); color: #fff; font: inherit; font-weight: bold; cursor: pointer; }
+
+/* Botão flutuante do WhatsApp */
+.flutuante { position: fixed; right: 1rem; bottom: 1rem; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #25d366; font-size: 1.6rem; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+
+/* Telemóvel e tablet: menu escondido */
+@media (max-width: 899px) {
+  .js .topo { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+  .js .hamburger { display: block; }
+  .js nav { display: none; width: 100%; }
+  .js nav.aberto { display: block; }
+  .js nav ul { flex-direction: column; align-items: center; }
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+  .card { flex: 1 1 calc(50% - 1rem); }
+  .contactos { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 2rem; }
+}
+
+/* Computador */
+@media (min-width: 900px) {
+  .topo { flex-direction: row; justify-content: space-between; padding: 1rem 3rem; }
+  .hero { padding: 6rem 1rem; }
+  .hero h1 { font-size: 2.8rem; }
+  .card { flex: 1 1 calc(33.333% - 1rem); flex-direction: column; text-align: center; }
+}

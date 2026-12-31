@@ -4,53 +4,105 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Construtora SM</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-    <header>
-        <h1><img src="img/IMG-20260228-WA0050.jpg" alt=""></h1>
-        
-        <nav>
-            <ul>
-                <li><a href="">Fale conosco pelo WhatsApp</a></li>
-                <li><a href="">Fale conosco pelo Fecebook</a></li>
-                <li><a href="">Fale conosco pelo Instagram</a></li>
-                <li><a href="">Email</a></li>
-            </ul>
-        </nav>
-    </header>
+  <header class="topo">
+    <a href="#home" class="logo">SM <span>Construtora</span></a>
+    <button class="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#galeria">Obras</a></li>
+        <li><a href="#orcamento">Orçamento</a></li>
+        <li><a href="#contactos">Contactos</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <h2>Serviços</h2>
-    <p>Temos os seguintes serviços:</p>
-    <section class="servicos">
-        <div class="card">Montagem de Tijoleiras</div>
-        <div class="card">Electricista</div>
-        <div class="card"> Tecnico de Frio</div>
-        <div class="card"> Canalizacao</div>
-        <div class="card"> PINTURA</div>
-        <div class="card"> Serralharia</div>
+  <main>
+    <section class="hero" id="home">
+      <h1>Obras e reparações para a sua casa</h1>
+      <p>Tijoleiras, electricidade, frio, canalização, pintura e serralharia.</p>
+      <a class="botao" href="#orcamento">Pedir orçamento</a>
     </section>
 
-    <footer class="footer">
-        <div class="footer-container"></div>
-          <div class="footer-box"></div>
-             <h3>CONSTRUTORA DA NOVA ERA</h3>
-                 <p> Focados na inovação e na satisfação do cliente </p>
-                 <div class="footer">Fale conosco para mais informações: 
-                 
-                    <nav>
-                    <ul>
-                        
-                      <li><a href="">WhatsApp</a></li>
-                      <li><a href=""> Fecebook</a></li>
-                      <li><a href=""> Instagram</a></li>
-                      <li><a href="">Email</a></li>
-                      <li></li>
-                       
-                    </ul>
-                    </nav>
-                 </div>
-                
-    </footer>
+    <section id="sobre">
+      <h2>Sobre nós</h2>
+      <p>A SM Construtora junta vários serviços de construção e manutenção num só contacto.</p>
+    </section>
+
+    <section id="servicos">
+      <h2>Os nossos serviços</h2>
+      <p>Toque num serviço para o juntar ao orçamento</p>
+      <div class="servicos">
+        <a class="card" href="#orcamento" data-servico="Montagem de tijoleiras"><span>🔨</span>Montagem de tijoleiras</a>
+        <a class="card" href="#orcamento" data-servico="Electricista"><span>⚡</span>Electricista</a>
+        <a class="card" href="#orcamento" data-servico="Técnico de frio"><span>🌡️</span>Técnico de frio</a>
+        <a class="card" href="#orcamento" data-servico="Canalização"><span>🚰</span>Canalização</a>
+        <a class="card" href="#orcamento" data-servico="Pintura"><span>🖌️</span>Pintura</a>
+        <a class="card" href="#orcamento" data-servico="Serralharia"><span>⚙️</span>Serralharia</a>
+      </div>
+    </section>
+    <section id="galeria">
+      <h2>As nossas obras</h2>
+      <p>Toque numa foto para ampliar</p>
+      <div class="galeria">
+        <button type="button" class="foto"><img src="obra1.svg" alt="Obra 1"></button>
+        <button type="button" class="foto"><img src="obra2.svg" alt="Obra 2"></button>
+        <button type="button" class="foto"><img src="obra3.svg" alt="Obra 3"></button>
+      </div>
+      <dialog id="visor">
+        <img src="obra1.svg" alt="">
+        <button type="button" id="fechar">Fechar</button>
+      </dialog>
+    </section>
+
+    <section id="orcamento">
+      <h2>Pedir orçamento</h2>
+      <p>Preencha e envie pelo WhatsApp</p>
+      <form id="form-orcamento">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" required>
+
+        <fieldset>
+          <legend>Serviços (pode escolher vários)</legend>
+          <label><input type="checkbox" name="servico" value="Montagem de tijoleiras"> Montagem de tijoleiras</label>
+          <label><input type="checkbox" name="servico" value="Electricista"> Electricista</label>
+          <label><input type="checkbox" name="servico" value="Técnico de frio"> Técnico de frio</label>
+          <label><input type="checkbox" name="servico" value="Canalização"> Canalização</label>
+          <label><input type="checkbox" name="servico" value="Pintura"> Pintura</label>
+          <label><input type="checkbox" name="servico" value="Serralharia"> Serralharia</label>
+        </fieldset>
+
+        <label for="bairro">Bairro</label>
+        <input type="text" id="bairro" required>
+
+        <label for="descricao">Descreva o trabalho</label>
+        <textarea id="descricao" rows="4" required></textarea>
+
+        <p id="erro" role="alert"></p>
+        <button type="submit" class="enviar">Enviar pelo WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contactos">
+    <h2>Contacte-nos</h2>
+    <div class="contactos">
+      <a href="https://wa.me/258845940649">WhatsApp: +258 84 594 0649</a>
+      <a href="tel:+258827767061">Ligar: +258 82 776 7061</a>
+      <a href="mailto:muchave.dasilva@gmail.com">muchave.dasilva@gmail.com</a>
+    </div>
+  </footer>
+
+  <a class="flutuante" href="https://wa.me/258845940649" aria-label="Falar no WhatsApp">💬</a>
+
+  <script src="script.js"></script>
+
+    
+
 </body>
 </html>

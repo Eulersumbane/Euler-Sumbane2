@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SM Construtora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a href="#inicio" class="logo">SM <span>Construtora</span></a>
+    <button type="button" class="hamburger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#orcamento">Orçamento</a></li>
+        <li><a href="#contactos">Contactos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <h1>CONSTRUTORA DA NOVA ERA</h1>
+      <p>Focados na inovação e na satisfação do cliente.</p>
+      <a href="#orcamento" class="botao">Pedir orçamento</a>
+    </section>
+
+    <section id="servicos">
+      <h2>Serviços</h2>
+      <p>Toque num serviço para o escolher no orçamento.</p>
+      <div class="servicos">
+        <button type="button" class="card" data-servico="Construção"><span>🏗️</span> Construção</button>
+        <button type="button" class="card" data-servico="Reabilitação"><span>🔨</span> Reabilitação</button>
+        <button type="button" class="card" data-servico="Pintura"><span>🎨</span> Pintura</button>
+        <button type="button" class="card" data-servico="Electricidade"><span>💡</span> Electricidade</button>
+        <button type="button" class="card" data-servico="Canalização"><span>🚿</span> Canalização</button>
+        <button type="button" class="card" data-servico="Cobertura"><span>🏠</span> Cobertura</button>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <h2>Galeria</h2>
+      <!-- Troque cada src pela sua foto, por exemplo: fotos/obra1.jpg -->
+      <div class="galeria">
+        <button type="button" class="foto">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%230d4f1f'/%3E%3Ctext x='200' y='160' fill='white' font-size='32' text-anchor='middle'%3EObra 1%3C/text%3E%3C/svg%3E" alt="Obra 1">
+        </button>
+        <button type="button" class="foto">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%2314782f'/%3E%3Ctext x='200' y='160' fill='white' font-size='32' text-anchor='middle'%3EObra 2%3C/text%3E%3C/svg%3E" alt="Obra 2">
+        </button>
+        <button type="button" class="foto">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%230d4f1f'/%3E%3Ctext x='200' y='160' fill='white' font-size='32' text-anchor='middle'%3EObra 3%3C/text%3E%3C/svg%3E" alt="Obra 3">
+        </button>
+      </div>
+      <dialog id="visor">
+        <img src="" alt="">
+        <button type="button" id="fechar">Fechar</button>
+      </dialog>
+    </section>
+
+    <section id="orcamento">
+      <h2>Pedir orçamento</h2>
+      <form id="form-orcamento" novalidate>
+        <label for="nome">Nome</label>
+        <input type="text" id="nome">
+
+        <label for="bairro">Bairro</label>
+        <input type="text" id="bairro">
+
+        <fieldset>
+          <legend>Serviços</legend>
+          <label><input type="checkbox" name="servico" value="Construção"> Construção</label>
+          <label><input type="checkbox" name="servico" value="Reabilitação"> Reabilitação</label>
+          <label><input type="checkbox" name="servico" value="Pintura"> Pintura</label>
+          <label><input type="checkbox" name="servico" value="Electricidade"> Electricidade</label>
+          <label><input type="checkbox" name="servico" value="Canalização"> Canalização</label>
+          <label><input type="checkbox" name="servico" value="Cobertura"> Cobertura</label>
+        </fieldset>
+
+        <label for="descricao">Descrição do trabalho</label>
+        <textarea id="descricao" rows="4"></textarea>
+
+        <p id="erro" role="alert"></p>
+        <button type="submit" class="enviar">Enviar pelo WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contactos">
+    <h3>CONSTRUTORA DA NOVA ERA</h3>
+    <p>Fale connosco para mais informações:</p>
+    <div class="contactos">
+      <a href="https://wa.me/258845940649" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://facebook.com/constructionhouse" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://instagram.com/dasilv007" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:muchave.dasilva@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <a class="flutuante" href="https://wa.me/258845940649" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
